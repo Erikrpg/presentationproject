@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
-import { Hexagon, Menu, X } from "lucide-react";
+import { Hexagon, Menu, X, Sun, Moon } from "lucide-react";
 import { useState } from "react";
+import { useTheme } from "../app/ThemeContext";
 
 const links = [
   { to: "/", label: "მთავარი" },
@@ -11,6 +12,7 @@ const links = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <header className="site-header">
@@ -20,7 +22,7 @@ export default function Header() {
           <span>Hex<span>Tech</span></span>
         </Link>
 
-        <button className="mobile-menu-button" onClick={() => setMenuOpen((open) => !open)} aria-label="მენიუს გახსნა">
+        <button className="mobile-menu-button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "მენიუს დახურვა" : "მენიუს გახსნა"}>
           {menuOpen ? <X /> : <Menu />}
         </button>
 
@@ -31,11 +33,21 @@ export default function Header() {
               to={link.to}
               end={link.to === "/"}
               onClick={() => setMenuOpen(false)}
-              className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+              className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
             >
               {link.label}
             </NavLink>
           ))}
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "ღია თემაზე გადართვა" : "მუქ თემაზე გადართვა"}
+            title={theme === "dark" ? "ღია თემა" : "მუქი თემა"}
+          >
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            <span>{theme === "dark" ? "ღია თემა" : "მუქი თემა"}</span>
+          </button>
           <Link to="/partners" className="button button-small nav-cta" onClick={() => setMenuOpen(false)}>
             გახდი პარტნიორი
           </Link>
